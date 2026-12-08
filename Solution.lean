@@ -137,7 +137,7 @@ theorem interval_count_rpow {B : Set ℕ} (k : ℕ) (hB : IsAddBasisOfOrder B k)
     TODO: `rw [le_schnirelmannDensity_iff]` and apply Lemma 4 at each `n`.
     (The `α = 0` case is excluded by hypothesis; the `k = 0` case is
     contradictory since no set is a basis of order `0`.) -/
-theorem plunnecke_of_magnification (B : Set ℕ) (k : ℕ) (h0 : 0 ∈ B)
+theorem plunnecke (B : Set ℕ) (k : ℕ) (h0 : 0 ∈ B)
     (hB : IsAddBasisOfOrder B k) (A : Set ℕ)
     (hA : 0 < schnirelmannDensity A) :
     schnirelmannDensity A ^ (1 - (k : ℝ)⁻¹) ≤ schnirelmannDensity (A + B) := by
