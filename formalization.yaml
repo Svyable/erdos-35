@@ -1,0 +1,133 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+# DRAFT — Erdős 35, Plünnecke variant. Scaffold only (2026-12-07).
+# Solution.lean is sorry-marked TODOs; nothing here is Lean-checked yet.
+# Do NOT submit to Palomar until sorry_count is 0 and CI is green.
+# No submission or PR without Sven's tap.
+
+project:
+  name: "Erdős Problem 35: Plünnecke's inequality for Schnirelmann density"
+  description: >-
+    Lean formalization of Plünnecke's classical theorem [Pl70]: if B is an
+    additive basis of order k with 0 in B, then for every A with positive
+    Schnirelmann density, sigma(A)^(1-1/k) <= sigma(A+B). This is the
+    formal-conjectures variant erdos_35.variants.plunnecke (research solved,
+    unlinked sorry). The proof is the finite Plünnecke magnification /
+    min-cut argument in the truncated-sumset setting. This is a
+    formalization of a known classical result, NOT a new theorem.
+  authors:
+    - "Sven Hardy Benson"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Sven Hardy Benson"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B05", "11B13", "05C99"]
+
+sources:
+  - title: "Eine zahlentheoretische Anwendung der Graphentheorie"
+    authors: ["Helmut Plünnecke"]
+    id: "10.1515/crll.1970.243.171"
+    type: "article"
+    location: "https://doi.org/10.1515/crll.1970.243.171"
+    relationship: "formalizes"
+    note: "Plünnecke's inequality (magnification theorem), J. Reine Angew. Math. 243 (1970), 171–183."
+    author_endorsement: "n/a"
+  - title: "On the arithmetical density of the sum of two sequences, one of which forms a basis for the integers"
+    authors: ["Paul Erdős"]
+    type: "article"
+    location: "https://www.erdosproblems.com/35"
+    relationship: "background"
+    note: "Erdős [Er36c], Acta Arith. (1936), 197–200; proved the problem with k replaced by 2k."
+    author_endorsement: "n/a"
+  - title: "Erdős Problem #35"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "site maintainer"
+    id: "https://www.erdosproblems.com/35"
+    type: "web page"
+    location: "https://www.erdosproblems.com/35"
+    relationship: "background"
+    note: "Ruzsa's observation that the problem follows from Plünnecke's stronger bound is recorded on the page."
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos35.lean"
+    relationship: "builds-on"
+    note: >-
+      Complete Lean proof of the main theorem erdos_35 (polynomial bound)
+      in plby/lean-proofs, including the truncated magnification lemma
+      (truncated_pluennecke_first_step) and the interval expansion, plus
+      the comparison erdos35_le_rpow. The rpow variant proved here is NOT
+      in plby: it needs the magnification re-run with C the k-th-root
+      ratio instead of the polynomial gain. The magnification lemma itself
+      is adapted from plby with attribution; it is not claimed as new work.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc/FormalConjectures/ErdosProblems/35.lean"
+    relationship: "builds-on"
+    note: >-
+      Statement (erdos_35.variants.plunnecke) and the IsAddBasisOfOrder
+      definition (via FormalConjecturesForMathlib/Combinatorics/Additive/Basis.lean);
+      Apache-2.0, The Formal Conjectures Authors. The main theorem erdos_35
+      in that file already has a formal_proof link to plby and is NOT
+      duplicated here.
+
+status:
+  scope: >-
+    The Plünnecke variant only (sigma(A)^(1-1/k) <= sigma(A+B)). The fc
+    main theorem already has its plby formal_proof link and is out of scope.
+    DRAFT: Solution.lean is sorry-marked; the magnification lemma is
+    modeled on plby's proved version, the Lemma 2 chaining still needs an
+    on-paper pass (see research/PROOF-PLAN.md). No proof is claimed until
+    sorry_count is 0 and CI is green.
+  sorry_count: 6
+  sorry_in_definitions: 0
+  axioms: []
+  # 6 = 1 statement placeholder in Challenge.lean + 5 TODOs in Solution.lean.
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Muse Spark"]
+      framework: "n/a"
+      tool_setup: "AI-assisted Lean development; Palomar-style scaffold."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not tracked"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    Classical result (Plünnecke 1970); no mathematical priority claim.
+    The hard step (magnification) is already formalized by plby and is
+    adapted, not re-derived. Standalone mechanical verification and human
+    source review must be completed before submission.
+
+fidelity:
+  divergences: >-
+    Same statement as fc erdos_35.variants.plunnecke at commit 599cfdfc,
+    with IsAddBasisOfOrder copied from fc's FormalConjecturesForMathlib.
+    The proof strategy (truncated sumsets, magnification, interval count)
+    follows plby's formalization of the main theorem, re-run with the
+    rpow-optimal magnification constant.
+
+review:
+  status: "self-assessed"
+  reviewers: ["none"]
+  notes: "No external review asserted. Draft only; no CI run yet."
+
+alignment:
+  namespace: "Erdos35"
+  statements:
+    - source: "Plünnecke [Pl70]; Formal Conjectures 35, plunnecke variant"
+      lean: "Erdos35.plunnecke"
+      module: "Challenge"
+      status: "in-progress"
+      note: "Target theorem; Solution.plunnecke_of_magnification is the sorry-marked proof skeleton."
+
+acknowledgements: >-
+  Helmut Plünnecke for the mathematics; Imre Ruzsa for the observation;
+  plby for the existing Lean formalization of the main theorem and the
+  magnification lemma; The Formal Conjectures Authors for the statement;
+  Mathlib.
